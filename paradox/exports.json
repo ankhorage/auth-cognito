@@ -1,5 +1,27 @@
 [
   {
+    "name": "CognitoAuthAdapter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "CognitoAuthConfig",
     "title": null,
     "description": "Server/host-owned adapter dependencies; credentials remain within the SDK client.",
@@ -10,7 +32,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 51,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -67,6 +89,13 @@
         "description": null
       },
       {
+        "name": "protectedClientSession",
+        "kind": "property",
+        "type": "ProtectedClientSessionLifecycleDependencies | { readonly mode: \"deferred\"; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "public",
         "kind": "property",
         "type": "CognitoPublicConfig",
@@ -101,7 +130,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 23,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -173,7 +202,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 33,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -212,7 +241,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 45,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -234,7 +263,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 70,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -278,7 +307,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -292,6 +321,13 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "deviceKey",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -350,7 +386,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 16,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -394,7 +430,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 64,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -431,7 +467,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 39,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -558,18 +594,19 @@
     "modulePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
     "sourceLocation": {
       "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-      "line": 27,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "CognitoAuthAdapter",
       "CognitoAuthConfig"
     ],
     "signatures": [
       {
-        "label": "(config: CognitoAuthConfig) => AuthPort",
+        "label": "(config: CognitoAuthConfig) => CognitoAuthAdapter",
         "parameters": [
           {
             "name": "config",
@@ -578,7 +615,7 @@
             "description": null
           }
         ],
-        "returnType": "AuthPort",
+        "returnType": "CognitoAuthAdapter",
         "returnDescription": null
       }
     ],

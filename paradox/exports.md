@@ -1,10 +1,16 @@
 # Public API
 
+## CognitoAuthAdapter
+
+Kind: `unknown`
+Module: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts`
+Source: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts:32:1`
+
 ## CognitoAuthConfig
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:51:1`
+Source: `src/types/cognito.ts:53:1`
 
 Server/host-owned adapter dependencies; credentials remain within the SDK client.
 
@@ -18,6 +24,7 @@ Server/host-owned adapter dependencies; credentials remain within the SDK client
 | createAttemptId | property | `(() => string) \| undefined` | no |  |
 | http | property | `typeof fetch \| undefined` | no |  |
 | now | property | `(() => number) \| undefined` | no |  |
+| protectedClientSession | property | `ProtectedClientSessionLifecycleDependencies \| { readonly mode: "deferred"; } \| undefined` | no |  |
 | public | property | `CognitoPublicConfig` | yes |  |
 | sessions | property | `CognitoSessionStore` | yes |  |
 | verifyJwt | property | `CognitoJwtVerifier \| undefined` | no |  |
@@ -26,7 +33,7 @@ Server/host-owned adapter dependencies; credentials remain within the SDK client
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:23:1`
+Source: `src/types/cognito.ts:25:1`
 
 Persist an OAuth PKCE authorization attempt with atomic one-time consumption.
 
@@ -46,7 +53,7 @@ Persist an OAuth PKCE authorization attempt with atomic one-time consumption.
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:33:1`
+Source: `src/types/cognito.ts:35:1`
 
 ### Members
 
@@ -59,7 +66,7 @@ Source: `src/types/cognito.ts:33:1`
 
 Kind: `unknown`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:45:1`
+Source: `src/types/cognito.ts:47:1`
 
 Verify JWTs against this User Pool, app client, expiry, signature, and token use.
 
@@ -67,7 +74,7 @@ Verify JWTs against this User Pool, app client, expiry, signature, and token use
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:70:1`
+Source: `src/types/cognito.ts:74:1`
 
 Complete a previously requested password reset with the received confirmation code.
 
@@ -83,7 +90,7 @@ Complete a previously requested password reset with the received confirmation co
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:5:1`
+Source: `src/types/cognito.ts:6:1`
 
 Public User Pool configuration; no AWS credentials or client secrets.
 
@@ -92,6 +99,7 @@ Public User Pool configuration; no AWS credentials or client secrets.
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | clientId | property | `string` | yes |  |
+| deviceKey | property | `string \| undefined` | no |  |
 | hostedDomain | property | `string` | yes |  |
 | oauthProviders | property | `Readonly<Record<string, string>> \| undefined` | no |  |
 | redirectUris | property | `readonly string[]` | yes |  |
@@ -103,7 +111,7 @@ Public User Pool configuration; no AWS credentials or client secrets.
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:16:1`
+Source: `src/types/cognito.ts:18:1`
 
 Persist browser or native session tokens in a host-owned secure store.
 
@@ -119,7 +127,7 @@ Persist browser or native session tokens in a host-owned secure store.
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:64:1`
+Source: `src/types/cognito.ts:68:1`
 
 Confirm registration without claiming Cognito has issued a signed session.
 
@@ -134,7 +142,7 @@ Confirm registration without claiming Cognito has issued a signed session.
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:39:1`
+Source: `src/types/cognito.ts:41:1`
 
 Verified claims contain the stable Cognito sub identifier.
 
@@ -179,12 +187,12 @@ Confirm registration without issuing or pretending to possess a Cognito session.
 
 Kind: `function`
 Module: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts`
-Source: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts:27:1`
+Source: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts:38:1`
 
 Implement the portable AuthPort through a host-owned AWS Cognito User Pool client.
 
 ### Signatures
 
-- `(config: CognitoAuthConfig) => AuthPort`
+- `(config: CognitoAuthConfig) => CognitoAuthAdapter`
   - config: `CognitoAuthConfig`
-  - returns: `AuthPort`
+  - returns: `CognitoAuthAdapter`

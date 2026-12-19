@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.1",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -50,8 +50,8 @@
     {
       "id": "tests",
       "label": "tests",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "6f42c1"
     },
     {
       "id": "docs",
@@ -109,9 +109,12 @@
         "src/features/auth/adapters/cognito/cognitoAuthFailure.ts",
         "src/features/auth/adapters/cognito/createCognitoJwtVerifier.ts",
         "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
+        "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
         "src/types/cognito.ts"
       ],
       "exports": [
+        "CognitoAuthAdapter",
         "createCognitoAuthAdapter"
       ]
     },
@@ -129,6 +132,7 @@
       "path": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
         "src/types/cognito.ts"
       ],
       "exports": [
@@ -136,10 +140,62 @@
       ]
     },
     {
+      "path": "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createCognitoOAuthValues"
+      ]
+    },
+    {
+      "path": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "src/features/auth/adapters/cognito/parseCognitoProtectedCredential.ts",
+        "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts",
+        "src/types/cognito.ts"
+      ],
+      "exports": [
+        "createCognitoProtectedClientSessionLifecycle"
+      ]
+    },
+    {
+      "path": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cognito.ts"
+      ],
+      "exports": [
+        "CognitoSessionContext",
+        "createCognitoSessionContext"
+      ]
+    },
+    {
+      "path": "src/features/auth/adapters/cognito/parseCognitoProtectedCredential.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CognitoProtectedCredential",
+        "parseCognitoProtectedCredential"
+      ]
+    },
+    {
+      "path": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cognito.ts"
+      ],
+      "exports": [
+        "resolveCognitoProtectedSessionAsync"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "CognitoAuthAdapter",
         "CognitoAuthConfig",
         "CognitoAuthorizationAttempt",
         "CognitoAuthorizationAttemptStore",
@@ -173,6 +229,28 @@
   ],
   "exports": [
     {
+      "name": "CognitoAuthAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "CognitoAuthConfig",
       "title": null,
       "description": "Server/host-owned adapter dependencies; credentials remain within the SDK client.",
@@ -183,7 +261,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 51,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -240,6 +318,13 @@
           "description": null
         },
         {
+          "name": "protectedClientSession",
+          "kind": "property",
+          "type": "ProtectedClientSessionLifecycleDependencies | { readonly mode: \"deferred\"; } | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "public",
           "kind": "property",
           "type": "CognitoPublicConfig",
@@ -274,7 +359,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 23,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -346,7 +431,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 33,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -385,7 +470,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 45,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -407,7 +492,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 70,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -451,7 +536,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -465,6 +550,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "deviceKey",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -523,7 +615,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -567,7 +659,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 64,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -604,7 +696,7 @@
       "modulePath": "src/types/cognito.ts",
       "sourceLocation": {
         "filePath": "src/types/cognito.ts",
-        "line": 39,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -731,18 +823,19 @@
       "modulePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 27,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "CognitoAuthAdapter",
         "CognitoAuthConfig"
       ],
       "signatures": [
         {
-          "label": "(config: CognitoAuthConfig) => AuthPort",
+          "label": "(config: CognitoAuthConfig) => CognitoAuthAdapter",
           "parameters": [
             {
               "name": "config",
@@ -751,7 +844,7 @@
               "description": null
             }
           ],
-          "returnType": "AuthPort",
+          "returnType": "CognitoAuthAdapter",
           "returnDescription": null
         }
       ],
@@ -801,7 +894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 27,
+        "line": 38,
         "column": 1
       }
     },
@@ -812,7 +905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 48,
+        "line": 61,
         "column": 1
       }
     },
@@ -823,7 +916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 76,
+        "line": 90,
         "column": 1
       }
     },
@@ -834,7 +927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 106,
+        "line": 120,
         "column": 1
       }
     },
@@ -845,7 +938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 117,
+        "line": 131,
         "column": 1
       }
     },
@@ -856,7 +949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 137,
+        "line": 156,
         "column": 1
       }
     },
@@ -867,7 +960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 154,
+        "line": 173,
         "column": 1
       }
     },
@@ -878,7 +971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 183,
+        "line": 205,
         "column": 1
       }
     },
@@ -889,7 +982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 201,
+        "line": 223,
         "column": 1
       }
     },
@@ -900,7 +993,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-        "line": 224,
+        "line": 246,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedClientSessionComposition",
+      "description": "Compose configured or deferred protected lifecycle access without changing the AuthPort contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+        "line": 251,
         "column": 1
       }
     },
@@ -922,7 +1026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 30,
+        "line": 32,
         "column": 1
       }
     },
@@ -933,7 +1037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 42,
+        "line": 44,
         "column": 1
       }
     },
@@ -944,7 +1048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 91,
+        "line": 93,
         "column": 1
       }
     },
@@ -955,7 +1059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 120,
+        "line": 122,
         "column": 1
       }
     },
@@ -966,7 +1070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 157,
+        "line": 159,
         "column": 1
       }
     },
@@ -977,7 +1081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 189,
+        "line": 191,
         "column": 1
       }
     },
@@ -988,7 +1092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 215,
+        "line": 217,
         "column": 1
       }
     },
@@ -999,29 +1103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 232,
-        "column": 1
-      }
-    },
-    {
-      "name": "randomToken",
-      "description": "Generate a cryptographically random base64url PKCE verifier, state, or nonce.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 241,
-        "column": 1
-      }
-    },
-    {
-      "name": "pkceChallenge",
-      "description": "Bind the authorization code to its originating client with an S256 challenge.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 250,
+        "line": 234,
         "column": 1
       }
     },
@@ -1032,18 +1114,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 261,
-        "column": 1
-      }
-    },
-    {
-      "name": "isTokenResponse",
-      "description": "Decode the untrusted token response without accepting incomplete or malformed sessions.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 281,
+        "line": 243,
         "column": 1
       }
     },
@@ -1054,7 +1125,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 301,
+        "line": 263,
         "column": 1
       }
     },
@@ -1065,7 +1136,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 306,
+        "line": 268,
         "column": 1
       }
     },
@@ -1076,7 +1147,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 315,
+        "line": 277,
         "column": 1
       }
     },
@@ -1087,7 +1158,315 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 330,
+        "line": 292,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoOAuthValues",
+      "description": "Create private Cognito OAuth token and response-value operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "randomToken",
+      "description": "Generate a cryptographically random base64url PKCE verifier, state, or nonce.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "pkceChallenge",
+      "description": "Bind the authorization code to its originating client with an S256 challenge.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTokenResponse",
+      "description": "Decode an untrusted token response without accepting incomplete or malformed sessions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoProtectedClientSessionLifecycle",
+      "description": "Create the protected Cognito client-session lifecycle over the paired private session context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionState",
+      "description": "Coordinate protected credential persistence with session commits from the paired AuthPort.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "start",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 47,
+        "column": 9
+      }
+    },
+    {
+      "name": "invalidate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 52,
+        "column": 9
+      }
+    },
+    {
+      "name": "createOptInOperation",
+      "description": "Persist a matching authenticated Cognito refresh credential after explicit user opt-in.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRestoreOperation",
+      "description": "Restore only in the foreground, then verify and rotate the protected Cognito refresh credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "clearProtectedClientSession",
+      "description": "Clear the protected credential even if protected authentication availability has changed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 148,
+        "column": 1
+      }
+    },
+    {
+      "name": "restoreCognitoSession",
+      "description": "Refresh a protected credential with Cognito and attach only a verified expected account.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "completeProtectedWrite",
+      "description": "Preserve suspended credentials and remove a late credential write after a clear transition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 206,
+        "column": 1
+      }
+    },
+    {
+      "name": "clearMismatchedProtectedCredential",
+      "description": "Remove a protected credential that belongs to a different expected account.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 217,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProtectedCredential",
+      "description": "Read and validate an opaque protected-store credential without exposing it in lifecycle outcomes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 233,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeProtectedCredential",
+      "description": "Persist only a resumable Cognito refresh credential in the authenticated protected store.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 258,
+        "column": 1
+      }
+    },
+    {
+      "name": "removeProtectedCredential",
+      "description": "Remove a protected credential without requiring currently available biometric access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 273,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasRequiredProtection",
+      "description": "Require host-declared local authentication before protected persistence or restore.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 281,
+        "column": 1
+      }
+    },
+    {
+      "name": "failedResult",
+      "description": "Return a credential-free lifecycle failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 286,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancelledResult",
+      "description": "Report lifecycle work invalidated by a newer suspend, clear, logout, or account transition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 291,
+        "column": 1
+      }
+    },
+    {
+      "name": "rejectedResult",
+      "description": "Normalize a provider rejection without surfacing raw provider details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "line": 296,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoSessionContext",
+      "description": "Create the private session context shared by Cognito AuthPort and protected lifecycle operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "replace",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "line": 25,
+        "column": 9
+      }
+    },
+    {
+      "name": "read",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "line": 29,
+        "column": 9
+      }
+    },
+    {
+      "name": "write",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "line": 36,
+        "column": 9
+      }
+    },
+    {
+      "name": "clear",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "line": 44,
+        "column": 9
+      }
+    },
+    {
+      "name": "parseCognitoProtectedCredential",
+      "description": "Parse only complete account-bound protected Cognito refresh credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/parseCognitoProtectedCredential.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCognitoProtectedSessionAsync",
+      "description": "Verify a refreshed Cognito access token and retain its rotated-or-retained refresh credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts",
+        "line": 6,
         "column": 1
       }
     }
@@ -1181,6 +1560,16 @@
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+        "toPath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+        "toPath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
         "fromPath": "src/features/auth/adapters/cognito/createCognitoJwtVerifier.ts",
         "toPath": "src/types/cognito.ts",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoJwtVerifier.ts"
@@ -1189,6 +1578,41 @@
         "fromPath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
         "toPath": "src/types/cognito.ts",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
+        "toPath": "src/features/auth/adapters/cognito/createCognitoOAuthValues.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toPath": "src/types/cognito.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toPath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toPath": "src/features/auth/adapters/cognito/parseCognitoProtectedCredential.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toPath": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts",
+        "toPath": "src/types/cognito.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts",
+        "toPath": "src/types/cognito.ts",
+        "sourcePath": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts"
       }
     ],
     "calls": [
@@ -1208,6 +1632,12 @@
         "fromSymbol": "createCognitoAuthAdapter",
         "toSymbol": "createCognitoJwtVerifier",
         "callExpression": "createCognitoJwtVerifier",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createCognitoAuthAdapter",
+        "toSymbol": "createCognitoSessionContext",
+        "callExpression": "createCognitoSessionContext",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1259,6 +1689,12 @@
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
+        "fromSymbol": "createCognitoAuthAdapter",
+        "toSymbol": "createProtectedClientSessionComposition",
+        "callExpression": "createProtectedClientSessionComposition",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
         "fromSymbol": "signInAsync",
         "toSymbol": "cognitoAuthFailure",
         "callExpression": "cognitoAuthFailure",
@@ -1279,7 +1715,7 @@
       {
         "fromSymbol": "signInAsync",
         "toSymbol": "write",
-        "callExpression": "config.sessions.write",
+        "callExpression": "context.write",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1296,14 +1732,20 @@
       },
       {
         "fromSymbol": "signOutAsync",
+        "toSymbol": "invalidateCommit",
+        "callExpression": "context.invalidateCommit",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signOutAsync",
         "toSymbol": "read",
-        "callExpression": "config.sessions.read",
+        "callExpression": "context.read",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
         "fromSymbol": "signOutAsync",
         "toSymbol": "clear",
-        "callExpression": "config.sessions.clear",
+        "callExpression": "context.clear",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1315,7 +1757,7 @@
       {
         "fromSymbol": "getSessionAsync",
         "toSymbol": "read",
-        "callExpression": "config.sessions.read",
+        "callExpression": "context.read",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1332,8 +1774,14 @@
       },
       {
         "fromSymbol": "refreshSessionAsync",
+        "toSymbol": "captureCommit",
+        "callExpression": "context.captureCommit",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "refreshSessionAsync",
         "toSymbol": "read",
-        "callExpression": "config.sessions.read",
+        "callExpression": "context.read",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1357,7 +1805,7 @@
       {
         "fromSymbol": "refreshSessionAsync",
         "toSymbol": "write",
-        "callExpression": "config.sessions.write",
+        "callExpression": "context.write",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1377,6 +1825,24 @@
         "toSymbol": "__type",
         "callExpression": "(config.now ?? Date.now)",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createProtectedClientSessionLifecycle",
+        "toSymbol": "createCognitoProtectedClientSessionLifecycle",
+        "callExpression": "createCognitoProtectedClientSessionLifecycle",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createProtectedClientSessionComposition",
+        "toSymbol": "createCognitoProtectedClientSessionLifecycle",
+        "callExpression": "createCognitoProtectedClientSessionLifecycle",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
+        "toSymbol": "createCognitoOAuthValues",
+        "callExpression": "createCognitoOAuthValues",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
       },
       {
         "fromSymbol": "start",
@@ -1417,7 +1883,7 @@
       {
         "fromSymbol": "startAuthorizationAsync",
         "toSymbol": "randomToken",
-        "callExpression": "randomToken",
+        "callExpression": "oauthValues.randomToken",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
       },
       {
@@ -1441,7 +1907,7 @@
       {
         "fromSymbol": "buildAuthorizationUrlAsync",
         "toSymbol": "pkceChallenge",
-        "callExpression": "pkceChallenge",
+        "callExpression": "oauthValues.pkceChallenge",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
       },
       {
@@ -1501,7 +1967,7 @@
       {
         "fromSymbol": "verifiedOAuthSessionAsync",
         "toSymbol": "isTokenResponse",
-        "callExpression": "isTokenResponse",
+        "callExpression": "oauthValues.isTokenResponse",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
       },
       {
@@ -1533,6 +1999,342 @@
         "toSymbol": "__type",
         "callExpression": "(config.now ?? Date.now)",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
+      },
+      {
+        "fromSymbol": "createCognitoProtectedClientSessionLifecycle",
+        "toSymbol": "createProtectedSessionState",
+        "callExpression": "createProtectedSessionState",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "clearProtectedClientSession",
+        "callExpression": "clearProtectedClientSession",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "createCognitoProtectedClientSessionLifecycle",
+        "toSymbol": "createOptInOperation",
+        "callExpression": "createOptInOperation",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "createCognitoProtectedClientSessionLifecycle",
+        "toSymbol": "createRestoreOperation",
+        "callExpression": "createRestoreOperation",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "suspend",
+        "toSymbol": "suspend",
+        "callExpression": "state.suspend",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "suspend",
+        "toSymbol": "replace",
+        "callExpression": "context.replace",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "invalidate",
+        "toSymbol": "invalidateCommit",
+        "callExpression": "context.invalidateCommit",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSessionState",
+        "toSymbol": "setProtectedPersistence",
+        "callExpression": "context.setProtectedPersistence",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "invalidate",
+        "callExpression": "invalidate",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "removeProtectedCredential",
+        "callExpression": "removeProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "start",
+        "callExpression": "start",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "writeProtectedCredential",
+        "callExpression": "writeProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "completeProtectedWrite",
+        "callExpression": "completeProtectedWrite",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "invalidate",
+        "callExpression": "invalidate",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "suspend",
+        "toSymbol": "invalidate",
+        "callExpression": "invalidate",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "completeWrite",
+        "toSymbol": "completeProtectedWrite",
+        "callExpression": "completeProtectedWrite",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "hasRequiredProtection",
+        "callExpression": "hasRequiredProtection",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "read",
+        "callExpression": "context.read",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "start",
+        "callExpression": "state.start",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "completeWrite",
+        "callExpression": "state.completeWrite",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "cancelledResult",
+        "callExpression": "cancelledResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "enable",
+        "callExpression": "state.enable",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "readProtectedCredential",
+        "callExpression": "readProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "isCurrent",
+        "callExpression": "state.isCurrent",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "clearMismatchedProtectedCredential",
+        "callExpression": "clearMismatchedProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts",
+        "toSymbol": "restoreCognitoSession",
+        "callExpression": "restoreCognitoSession",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearProtectedClientSession",
+        "toSymbol": "disable",
+        "callExpression": "disable",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearProtectedClientSession",
+        "toSymbol": "replace",
+        "callExpression": "context.replace",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearProtectedClientSession",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "isCurrent",
+        "callExpression": "state.isCurrent",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "cancelledResult",
+        "callExpression": "cancelledResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "rejectedResult",
+        "callExpression": "rejectedResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "resolveCognitoProtectedSessionAsync",
+        "callExpression": "resolveCognitoProtectedSessionAsync",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "clearMismatchedProtectedCredential",
+        "callExpression": "clearMismatchedProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "start",
+        "callExpression": "state.start",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "writeProtectedCredential",
+        "callExpression": "writeProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "completeWrite",
+        "callExpression": "state.completeWrite",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "enable",
+        "callExpression": "state.enable",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "replace",
+        "callExpression": "context.replace",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreCognitoSession",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "completeProtectedWrite",
+        "toSymbol": "removeProtectedCredential",
+        "callExpression": "removeProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearMismatchedProtectedCredential",
+        "toSymbol": "disable",
+        "callExpression": "disable",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearMismatchedProtectedCredential",
+        "toSymbol": "replace",
+        "callExpression": "context.replace",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearMismatchedProtectedCredential",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "readProtectedCredential",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "readProtectedCredential",
+        "toSymbol": "parseCognitoProtectedCredential",
+        "callExpression": "parseCognitoProtectedCredential",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "read",
+        "toSymbol": "read",
+        "callExpression": "config.sessions.read",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "write",
+        "toSymbol": "protectedPersistence",
+        "callExpression": "protectedPersistence",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "write",
+        "toSymbol": "write",
+        "callExpression": "config.sessions.write",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "write",
+        "toSymbol": "replace",
+        "callExpression": "replace",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "replace",
+        "callExpression": "replace",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "protectedPersistence",
+        "callExpression": "protectedPersistence",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "clear",
+        "callExpression": "config.sessions.clear",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoSessionContext.ts"
+      },
+      {
+        "fromSymbol": "resolveCognitoProtectedSessionAsync",
+        "toSymbol": "verifyJwt",
+        "callExpression": "verifyJwt",
+        "sourcePath": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveCognitoProtectedSessionAsync",
+        "toSymbol": "__type",
+        "callExpression": "(config.now ?? Date.now)",
+        "sourcePath": "src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts"
       }
     ],
     "typeReferences": [
@@ -1568,7 +2370,7 @@
       },
       {
         "fromSymbol": "createCognitoAuthAdapter",
-        "toType": "AuthPort",
+        "toType": "CognitoAuthAdapter",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"
       },
       {
@@ -1599,6 +2401,11 @@
       {
         "fromSymbol": "CognitoAuthConfig",
         "toType": "CognitoSessionStore",
+        "sourcePath": "src/types/cognito.ts"
+      },
+      {
+        "fromSymbol": "CognitoAuthConfig",
+        "toType": "ProtectedClientSessionLifecycleDependencies",
         "sourcePath": "src/types/cognito.ts"
       },
       {

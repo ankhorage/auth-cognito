@@ -1,5 +1,11 @@
 # @ankhorage/auth-cognito
 
+## 0.2.0
+
+### Minor Changes
+
+- 8a7059a: Add an optional protected Cognito client-session lifecycle with verified foreground restore and refresh-token rotation.
+
 ## 0.1.1
 
 ### Patch Changes
