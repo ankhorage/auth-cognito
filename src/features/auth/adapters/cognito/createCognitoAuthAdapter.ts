@@ -1,4 +1,8 @@
-import type { AuthPort } from '@ankhorage/auth';
+import type {
+  AuthPort,
+  CreateProtectedClientSessionLifecycle,
+  ProtectedClientSessionLifecyclePort,
+} from '@ankhorage/auth';
 import type {
   AuthResult,
   AuthSession,
@@ -22,31 +26,41 @@ import type { CognitoAuthConfig, CognitoJwtVerifier } from '../../../../types/co
 import { cognitoAuthFailure } from './cognitoAuthFailure.js';
 import { createCognitoJwtVerifier } from './createCognitoJwtVerifier.js';
 import { createCognitoOAuthHandlers } from './createCognitoOAuthHandlers.js';
+import { createCognitoProtectedClientSessionLifecycle } from './createCognitoProtectedClientSessionLifecycle.js';
+import { createCognitoSessionContext } from './createCognitoSessionContext.js';
+
+export type CognitoAuthAdapter = AuthPort & {
+  readonly createProtectedClientSessionLifecycle?: CreateProtectedClientSessionLifecycle;
+  readonly protectedClientSession?: ProtectedClientSessionLifecyclePort;
+};
 
 /*** Implement the portable AuthPort through a host-owned AWS Cognito User Pool client. */
-export function createCognitoAuthAdapter(config: CognitoAuthConfig): AuthPort {
+export function createCognitoAuthAdapter(config: CognitoAuthConfig): CognitoAuthAdapter {
   if (!config.public.clientId || !config.public.userPoolId || !config.public.region) {
     throw new Error('Cognito User Pool, region, and app client must be configured.');
   }
   const verifyJwt =
     config.verifyJwt ?? createCognitoJwtVerifier(config.public.userPoolId, config.public.clientId);
-  const oauth = createCognitoOAuthHandlers(config, verifyJwt);
-  return {
-    signIn: (input) => signInAsync(config, verifyJwt, input),
+  const context = createCognitoSessionContext(config);
+  const oauth = createCognitoOAuthHandlers({ ...config, sessions: context }, verifyJwt);
+  const adapter: AuthPort = {
+    signIn: (input) => signInAsync(config, context, verifyJwt, input),
     signUp: (input) => signUpAsync(config, input),
-    signOut: (input) => signOutAsync(config, input),
-    getSession: () => getSessionAsync(config, verifyJwt),
-    refreshSession: () => refreshSessionAsync(config, verifyJwt),
+    signOut: (input) => signOutAsync(config, context, input),
+    getSession: () => getSessionAsync(context, verifyJwt),
+    refreshSession: () => refreshSessionAsync(config, context, verifyJwt),
     requestPasswordReset: (input) => requestPasswordResetAsync(config, input),
     verifyOtp: () => Promise.resolve(cognitoAuthFailure<AuthSession>('otp_session_unavailable')),
     startAuthorization: oauth.start,
     completeAuthorization: oauth.complete,
   };
+  return { ...adapter, ...createProtectedClientSessionComposition(config, context, verifyJwt) };
 }
 
 /*** Sign in through a supported Cognito password flow and verify its actual JWT. */
 async function signInAsync(
   config: CognitoAuthConfig,
+  context: ReturnType<typeof createCognitoSessionContext>,
   verifyJwt: CognitoJwtVerifier,
   input: SignInInput,
 ): Promise<AuthResult<AuthSession>> {
@@ -65,7 +79,7 @@ async function signInAsync(
       verifyJwt,
       now(config),
     );
-    await config.sessions.write(session);
+    await context.write(session);
     return { ok: true, data: session };
   } catch {
     return cognitoAuthFailure('authentication_failed');
@@ -114,9 +128,14 @@ function identifierAttributes(input: SignUpInput) {
 }
 
 /*** Revoke the current token or globally sign out, retaining the host's storage boundary. */
-async function signOutAsync(config: CognitoAuthConfig, input?: SignOutInput): Promise<AuthResult> {
+async function signOutAsync(
+  config: CognitoAuthConfig,
+  context: ReturnType<typeof createCognitoSessionContext>,
+  input?: SignOutInput,
+): Promise<AuthResult> {
+  context.invalidateCommit();
   try {
-    const session = await config.sessions.read();
+    const session = await context.read();
     if (session?.accessToken) {
       if (input?.allDevices) {
         await config.client.send(new GlobalSignOutCommand({ AccessToken: session.accessToken }));
@@ -126,7 +145,7 @@ async function signOutAsync(config: CognitoAuthConfig, input?: SignOutInput): Pr
         );
       }
     }
-    await config.sessions.clear();
+    await context.clear();
     return { ok: true };
   } catch {
     return cognitoAuthFailure('sign_out_failed');
@@ -135,11 +154,11 @@ async function signOutAsync(config: CognitoAuthConfig, input?: SignOutInput): Pr
 
 /*** Validate any host-persisted user identity against the signed Cognito subject. */
 async function getSessionAsync(
-  config: CognitoAuthConfig,
+  context: ReturnType<typeof createCognitoSessionContext>,
   verifyJwt: CognitoJwtVerifier,
 ): Promise<AuthResult<AuthSession | null>> {
   try {
-    const session = await config.sessions.read();
+    const session = await context.read();
     if (session === null) return { ok: true, data: null };
     const claims = await verifyJwt(session.accessToken, 'access');
     return claims.sub === session.user.id
@@ -153,15 +172,18 @@ async function getSessionAsync(
 /*** Refresh Cognito tokens using the rotation-safe token exchange API. */
 async function refreshSessionAsync(
   config: CognitoAuthConfig,
+  context: ReturnType<typeof createCognitoSessionContext>,
   verifyJwt: CognitoJwtVerifier,
 ): Promise<AuthResult<AuthSession | null>> {
   try {
-    const previous = await config.sessions.read();
+    const commit = context.captureCommit();
+    const previous = await context.read();
     if (!previous?.refreshToken) return cognitoAuthFailure('refresh_unavailable');
     const result = await config.client.send(
       new GetTokensFromRefreshTokenCommand({
         ClientId: config.public.clientId,
         RefreshToken: previous.refreshToken,
+        ...(config.public.deviceKey === undefined ? {} : { DeviceKey: config.public.deviceKey }),
       }),
     );
     if (!result.AuthenticationResult) return cognitoAuthFailure('refresh_failed');
@@ -172,7 +194,7 @@ async function refreshSessionAsync(
       previous.refreshToken,
     );
     if (session.user.id !== previous.user.id) return cognitoAuthFailure('invalid_session');
-    await config.sessions.write(session);
+    await context.write(session, commit);
     return { ok: true, data: session };
   } catch {
     return cognitoAuthFailure('refresh_failed');
@@ -223,4 +245,37 @@ async function resolveVerifiedSession(
 /*** Centralize time in milliseconds for session and OAuth expiration. */
 function now(config: CognitoAuthConfig): number {
   return (config.now ?? Date.now)();
+}
+
+/*** Compose configured or deferred protected lifecycle access without changing the AuthPort contract. */
+function createProtectedClientSessionComposition(
+  config: CognitoAuthConfig,
+  context: ReturnType<typeof createCognitoSessionContext>,
+  verifyJwt: CognitoJwtVerifier,
+): Pick<CognitoAuthAdapter, 'createProtectedClientSessionLifecycle' | 'protectedClientSession'> {
+  const { protectedClientSession } = config;
+  if (protectedClientSession === undefined) return {};
+  if ('mode' in protectedClientSession) {
+    let bound = false;
+    return {
+      createProtectedClientSessionLifecycle: (dependencies) => {
+        if (bound) throw new Error('A protected client-session lifecycle is already bound.');
+        bound = true;
+        return createCognitoProtectedClientSessionLifecycle(
+          config,
+          context,
+          verifyJwt,
+          dependencies,
+        );
+      },
+    };
+  }
+  return {
+    protectedClientSession: createCognitoProtectedClientSessionLifecycle(
+      config,
+      context,
+      verifyJwt,
+      protectedClientSession,
+    ),
+  };
 }
