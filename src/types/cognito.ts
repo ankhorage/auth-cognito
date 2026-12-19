@@ -1,3 +1,4 @@
+import type { ProtectedClientSessionLifecycleDependencies } from '@ankhorage/auth';
 import type { AuthIdentifier, AuthSession } from '@ankhorage/contracts/auth';
 import type { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
 
@@ -6,6 +7,7 @@ export interface CognitoPublicConfig {
   readonly region: string;
   readonly userPoolId: string;
   readonly clientId: string;
+  readonly deviceKey?: string;
   readonly hostedDomain: string;
   readonly redirectUris: readonly string[];
   readonly oauthProviders?: Readonly<Record<string, string>>;
@@ -58,6 +60,8 @@ export interface CognitoAuthConfig {
   readonly now?: () => number;
   readonly createAttemptId?: () => string;
   readonly authorizationAttemptTtlMs?: number;
+  readonly protectedClientSession?:
+    ProtectedClientSessionLifecycleDependencies | { readonly mode: 'deferred' };
 }
 
 /*** Confirm registration without claiming Cognito has issued a signed session. */

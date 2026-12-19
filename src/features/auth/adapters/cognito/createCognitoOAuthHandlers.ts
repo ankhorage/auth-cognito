@@ -12,6 +12,7 @@ import type {
   CognitoAuthorizationAttempt,
   CognitoJwtVerifier,
 } from '../../../../types/cognito.js';
+import { createCognitoOAuthValues } from './createCognitoOAuthValues.js';
 
 const DEFAULT_AUTHORIZATION_TTL_MS = 10 * 60 * 1000;
 const RESERVED_PARAMETERS = new Set([
@@ -25,6 +26,7 @@ const RESERVED_PARAMETERS = new Set([
   'code_challenge_method',
   'identity_provider',
 ]);
+const oauthValues = createCognitoOAuthValues();
 
 /*** Provide single-use PKCE OAuth operations through Cognito's HTTPS authorization server. */
 export function createCognitoOAuthHandlers(
@@ -51,9 +53,9 @@ async function startAuthorizationAsync(
   const provider = resolveProvider(config, input.provider);
   if (provider === null) return startFailure('provider_disabled', input.provider);
   const attemptId = (config.createAttemptId ?? crypto.randomUUID)();
-  const state = randomToken();
-  const nonce = randomToken();
-  const verifier = randomToken();
+  const state = oauthValues.randomToken();
+  const nonce = oauthValues.randomToken();
+  const verifier = oauthValues.randomToken();
   try {
     const url = await buildAuthorizationUrlAsync(
       config,
@@ -108,7 +110,7 @@ async function buildAuthorizationUrlAsync(
   url.searchParams.set('state', state);
   url.searchParams.set('nonce', nonce);
   url.searchParams.set('code_challenge_method', 'S256');
-  url.searchParams.set('code_challenge', await pkceChallenge(verifier));
+  url.searchParams.set('code_challenge', await oauthValues.pkceChallenge(verifier));
   if (provider !== '') url.searchParams.set('identity_provider', provider);
   for (const [key, value] of Object.entries(input.queryParams ?? {})) {
     if (!RESERVED_PARAMETERS.has(key)) url.searchParams.set(key, value);
@@ -192,7 +194,7 @@ async function verifiedOAuthSessionAsync(
   attempt: CognitoAuthorizationAttempt,
   raw: unknown,
 ): Promise<AuthSession | null> {
-  if (!isTokenResponse(raw)) return null;
+  if (!oauthValues.isTokenResponse(raw)) return null;
   try {
     const [access, identity] = await Promise.all([
       verifyJwt(raw.access_token, 'access'),
@@ -237,26 +239,6 @@ function resolveProvider(config: CognitoAuthConfig, provider: string): string | 
   );
 }
 
-/*** Generate a cryptographically random base64url PKCE verifier, state, or nonce. */
-function randomToken(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return btoa(String.fromCharCode(...bytes))
-    .replaceAll('+', '-')
-    .replaceAll('/', '_')
-    .replace(/=+$/u, '');
-}
-
-/*** Bind the authorization code to its originating client with an S256 challenge. */
-async function pkceChallenge(verifier: string): Promise<string> {
-  const digest = new Uint8Array(
-    await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)),
-  );
-  return btoa(String.fromCharCode(...digest))
-    .replaceAll('+', '-')
-    .replaceAll('/', '_')
-    .replace(/=+$/u, '');
-}
-
 /*** Validate callback location and reject duplicate or missing OAuth parameters. */
 function parseCallback(url: string, redirectUri: string) {
   try {
@@ -275,26 +257,6 @@ function parseCallback(url: string, redirectUri: string) {
   } catch {
     return null;
   }
-}
-
-/*** Decode the untrusted token response without accepting incomplete or malformed sessions. */
-function isTokenResponse(value: unknown): value is {
-  readonly access_token: string;
-  readonly id_token: string;
-  readonly refresh_token?: string;
-  readonly expires_in: number;
-} {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
-  if (!('access_token' in value) || typeof value.access_token !== 'string') return false;
-  if (!('id_token' in value) || typeof value.id_token !== 'string') return false;
-  if (
-    !('expires_in' in value) ||
-    typeof value.expires_in !== 'number' ||
-    !Number.isFinite(value.expires_in) ||
-    value.expires_in <= 0
-  )
-    return false;
-  return !('refresh_token' in value) || typeof value.refresh_token === 'string';
 }
 
 /*** Produce an OAuth start error with no callback, code, or token details. */
