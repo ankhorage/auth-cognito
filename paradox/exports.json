@@ -484,8 +484,8 @@
       {
         "name": "hostedDomain",
         "kind": "property",
-        "type": "string",
-        "required": true,
+        "type": "string | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -498,8 +498,8 @@
       {
         "name": "redirectUris",
         "kind": "property",
-        "type": "readonly string[]",
-        "required": true,
+        "type": "readonly string[] | undefined",
+        "required": false,
         "description": null
       },
       {

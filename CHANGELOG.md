@@ -1,5 +1,11 @@
 # @ankhorage/auth-cognito
 
+## 0.4.0
+
+### Minor Changes
+
+- 6056b5e: Support Cognito User Pools without Hosted OAuth while failing closed for unavailable OAuth operations.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -140,9 +140,9 @@ Public User Pool configuration; no AWS credentials or client secrets.
 | --- | --- | --- | --- | --- |
 | clientId | property | `string` | yes |  |
 | deviceKey | property | `string \| undefined` | no |  |
-| hostedDomain | property | `string` | yes |  |
+| hostedDomain | property | `string \| undefined` | no |  |
 | oauthProviders | property | `Readonly<Record<string, string>> \| undefined` | no |  |
-| redirectUris | property | `readonly string[]` | yes |  |
+| redirectUris | property | `readonly string[] \| undefined` | no |  |
 | region | property | `string` | yes |  |
 | scopes | property | `readonly string[] \| undefined` | no |  |
 | userPoolId | property | `string` | yes |  |

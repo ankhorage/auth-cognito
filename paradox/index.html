@@ -751,8 +751,8 @@
           </tr><tr>
             <td><code>hostedDomain</code></td>
             <td>property</td>
-            <td><code>string</code></td>
-            <td>yes</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
             <td></td>
           </tr><tr>
             <td><code>oauthProviders</code></td>
@@ -763,8 +763,8 @@
           </tr><tr>
             <td><code>redirectUris</code></td>
             <td>property</td>
-            <td><code>readonly string[]</code></td>
-            <td>yes</td>
+            <td><code>readonly string[] | undefined</code></td>
+            <td>no</td>
             <td></td>
           </tr><tr>
             <td><code>region</code></td>
@@ -1440,39 +1440,39 @@
     <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:222:1</code></p>
     <p>Decode an untrusted token response without accepting incomplete or malformed sessions.</p>
     
-  </article><article class="item" data-search="authorizationDomain src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Restrict Cognito authorization to a configured HTTPS endpoint.">
-    <h3>authorizationDomain</h3>
+  </article><article class="item" data-search="hostedOAuthConfiguration src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Resolve Hosted OAuth only when its HTTPS domain and registered callback allowlist are configured.">
+    <h3>hostedOAuthConfiguration</h3>
     <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:242:1</code></p>
-    <p>Restrict Cognito authorization to a configured HTTPS endpoint.</p>
+    <p>Resolve Hosted OAuth only when its HTTPS domain and registered callback allowlist are configured.</p>
     
   </article><article class="item" data-search="resolveProvider src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Never accept an unconfigured federated identity provider or arbitrary identity_provider.">
     <h3>resolveProvider</h3>
-    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:259:1</code></p>
+    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:264:1</code></p>
     <p>Never accept an unconfigured federated identity provider or arbitrary identity_provider.</p>
     
   </article><article class="item" data-search="parseCallback src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Validate callback location and reject duplicate or missing OAuth parameters.">
     <h3>parseCallback</h3>
-    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:268:1</code></p>
+    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:273:1</code></p>
     <p>Validate callback location and reject duplicate or missing OAuth parameters.</p>
     
   </article><article class="item" data-search="startFailure src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Produce an OAuth start error with no callback, code, or token details.">
     <h3>startFailure</h3>
-    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:288:1</code></p>
+    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:293:1</code></p>
     <p>Produce an OAuth start error with no callback, code, or token details.</p>
     
   </article><article class="item" data-search="completeFailure src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Produce an OAuth completion error with no sensitive provider payload.">
     <h3>completeFailure</h3>
-    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:293:1</code></p>
+    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:298:1</code></p>
     <p>Produce an OAuth completion error with no sensitive provider payload.</p>
     
   </article><article class="item" data-search="oauthError src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Normalize Cognito OAuth errors using released portable Auth contracts.">
     <h3>oauthError</h3>
-    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:302:1</code></p>
+    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:307:1</code></p>
     <p>Normalize Cognito OAuth errors using released portable Auth contracts.</p>
     
   </article><article class="item" data-search="now src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts Resolve the injected deterministic clock for durable OAuth attempt expiration.">
     <h3>now</h3>
-    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:317:1</code></p>
+    <p class="muted"><code>src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts:322:1</code></p>
     <p>Resolve the injected deterministic clock for durable OAuth attempt expiration.</p>
     
   </article>

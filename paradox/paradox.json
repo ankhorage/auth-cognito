@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -748,8 +748,8 @@
         {
           "name": "hostedDomain",
           "kind": "property",
-          "type": "string",
-          "required": true,
+          "type": "string | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -762,8 +762,8 @@
         {
           "name": "redirectUris",
           "kind": "property",
-          "type": "readonly string[]",
-          "required": true,
+          "type": "readonly string[] | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -1294,8 +1294,8 @@
       }
     },
     {
-      "name": "authorizationDomain",
-      "description": "Restrict Cognito authorization to a configured HTTPS endpoint.",
+      "name": "hostedOAuthConfiguration",
+      "description": "Resolve Hosted OAuth only when its HTTPS domain and registered callback allowlist are configured.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -1311,7 +1311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 259,
+        "line": 264,
         "column": 1
       }
     },
@@ -1322,7 +1322,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 268,
+        "line": 273,
         "column": 1
       }
     },
@@ -1333,7 +1333,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 288,
+        "line": 293,
         "column": 1
       }
     },
@@ -1344,7 +1344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 293,
+        "line": 298,
         "column": 1
       }
     },
@@ -1355,7 +1355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 302,
+        "line": 307,
         "column": 1
       }
     },
@@ -1366,7 +1366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts",
-        "line": 317,
+        "line": 322,
         "column": 1
       }
     },
@@ -2103,8 +2103,8 @@
       },
       {
         "fromSymbol": "startAuthorizationAsync",
-        "toSymbol": "authorizationDomain",
-        "callExpression": "authorizationDomain",
+        "toSymbol": "hostedOAuthConfiguration",
+        "callExpression": "hostedOAuthConfiguration",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
       },
       {
@@ -2157,6 +2157,18 @@
       },
       {
         "fromSymbol": "completeAuthorizationAsync",
+        "toSymbol": "hostedOAuthConfiguration",
+        "callExpression": "hostedOAuthConfiguration",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
+      },
+      {
+        "fromSymbol": "completeAuthorizationAsync",
+        "toSymbol": "completeFailure",
+        "callExpression": "completeFailure",
+        "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
+      },
+      {
+        "fromSymbol": "completeAuthorizationAsync",
         "toSymbol": "now",
         "callExpression": "now",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
@@ -2169,20 +2181,8 @@
       },
       {
         "fromSymbol": "completeAuthorizationAsync",
-        "toSymbol": "completeFailure",
-        "callExpression": "completeFailure",
-        "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
-      },
-      {
-        "fromSymbol": "completeAuthorizationAsync",
         "toSymbol": "parseCallback",
         "callExpression": "parseCallback",
-        "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
-      },
-      {
-        "fromSymbol": "completeAuthorizationAsync",
-        "toSymbol": "authorizationDomain",
-        "callExpression": "authorizationDomain",
         "sourcePath": "src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"
       },
       {
