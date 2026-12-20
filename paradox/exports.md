@@ -4,13 +4,13 @@
 
 Kind: `unknown`
 Module: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts`
-Source: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts:32:1`
+Source: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts:31:1`
 
 ## CognitoAuthConfig
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:53:1`
+Source: `src/types/cognito.ts:59:1`
 
 Server/host-owned adapter dependencies; credentials remain within the SDK client.
 
@@ -24,6 +24,7 @@ Server/host-owned adapter dependencies; credentials remain within the SDK client
 | createAttemptId | property | `(() => string) \| undefined` | no |  |
 | http | property | `typeof fetch \| undefined` | no |  |
 | now | property | `(() => number) \| undefined` | no |  |
+| oauthValues | property | `CognitoOAuthValues \| undefined` | no |  |
 | protectedClientSession | property | `ProtectedClientSessionLifecycleDependencies \| { readonly mode: "deferred"; } \| undefined` | no |  |
 | public | property | `CognitoPublicConfig` | yes |  |
 | sessions | property | `CognitoSessionStore` | yes |  |
@@ -70,11 +71,50 @@ Source: `src/types/cognito.ts:47:1`
 
 Verify JWTs against this User Pool, app client, expiry, signature, and token use.
 
+## CognitoNativeAuthConfig
+
+Kind: `type`
+Module: `src/types/cognito.ts`
+Source: `src/types/cognito.ts:75:1`
+
+Require native hosts to supply signature verification and cryptographic OAuth operations.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| authorizationAttempts | property | `CognitoAuthorizationAttemptStore` | yes |  |
+| authorizationAttemptTtlMs | property | `number \| undefined` | no |  |
+| client | property | `CognitoIdentityProviderClient` | yes |  |
+| createAttemptId | property | `() => string` | yes |  |
+| http | property | `typeof fetch \| undefined` | no |  |
+| now | property | `(() => number) \| undefined` | no |  |
+| oauthValues | property | `CognitoOAuthValues` | yes |  |
+| protectedClientSession | property | `ProtectedClientSessionLifecycleDependencies \| { readonly mode: "deferred"; } \| undefined` | no |  |
+| public | property | `CognitoPublicConfig` | yes |  |
+| sessions | property | `CognitoSessionStore` | yes |  |
+| verifyJwt | property | `CognitoJwtVerifier` | yes |  |
+
+## CognitoOAuthValues
+
+Kind: `type`
+Module: `src/types/cognito.ts`
+Source: `src/types/cognito.ts:53:1`
+
+Provide host-owned cryptographic values for OAuth state, nonce, and PKCE bindings.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| createPkceChallengeAsync | method | `(verifier: string) => Promise<string>` | yes |  |
+| createRandomToken | method | `() => string` | yes |  |
+
 ## CognitoPasswordResetCompletionInput
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:74:1`
+Source: `src/types/cognito.ts:88:1`
 
 Complete a previously requested password reset with the received confirmation code.
 
@@ -127,7 +167,7 @@ Persist browser or native session tokens in a host-owned secure store.
 
 Kind: `type`
 Module: `src/types/cognito.ts`
-Source: `src/types/cognito.ts:68:1`
+Source: `src/types/cognito.ts:82:1`
 
 Confirm registration without claiming Cognito has issued a signed session.
 
@@ -183,16 +223,16 @@ Confirm registration without issuing or pretending to possess a Cognito session.
   - input: `CognitoSignUpConfirmationInput`
   - returns: `Promise<AuthResult>`
 
-## createCognitoAuthAdapter
+## createDefaultCognitoAuthAdapter
 
 Kind: `function`
-Module: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts`
-Source: `src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts:38:1`
+Module: `src/createDefaultCognitoAuthAdapter.ts`
+Source: `src/createDefaultCognitoAuthAdapter.ts:7:1`
 
-Implement the portable AuthPort through a host-owned AWS Cognito User Pool client.
+Compose the standard Node or browser Cognito adapter with its default secure host capabilities.
 
 ### Signatures
 
-- `(config: CognitoAuthConfig) => CognitoAuthAdapter`
+- `(config: CognitoAuthConfig) => import("./index.js").CognitoAuthAdapter`
   - config: `CognitoAuthConfig`
-  - returns: `CognitoAuthAdapter`
+  - returns: `import("./index.js").CognitoAuthAdapter`

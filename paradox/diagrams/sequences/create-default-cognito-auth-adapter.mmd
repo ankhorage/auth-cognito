@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_createCognitoJwtVerifier as createCognitoJwtVerifier
+  participant participant_createCognitoOAuthValues as createCognitoOAuthValues
+  participant participant_createDefaultCognitoAuthAdapter as createDefaultCognitoAuthAdapter
+  participant participant_createInjectedCognitoAuthAdapter as createInjectedCognitoAuthAdapter
+  participant_createDefaultCognitoAuthAdapter->>participant_createInjectedCognitoAuthAdapter: createInjectedCognitoAuthAdapter()
+  participant_createInjectedCognitoAuthAdapter-->>participant_createDefaultCognitoAuthAdapter: return
+  participant_createDefaultCognitoAuthAdapter->>participant_createCognitoJwtVerifier: createCognitoJwtVerifier()
+  participant_createCognitoJwtVerifier-->>participant_createDefaultCognitoAuthAdapter: return
+  participant_createDefaultCognitoAuthAdapter->>participant_createCognitoOAuthValues: createCognitoOAuthValues()
+  participant_createCognitoOAuthValues-->>participant_createDefaultCognitoAuthAdapter: return

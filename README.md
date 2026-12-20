@@ -3,7 +3,7 @@
 
 # COGNITO AUTH
 
-![license: MIT](./paradox/badges/license.svg) ![npm: v0.2.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: canonical](./paradox/badges/docs.svg)
+![license: MIT](./paradox/badges/license.svg) ![npm: v0.3.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: canonical](./paradox/badges/docs.svg)
 
 Amazon Cognito User Pools adapter implementing the provider-neutral Ankhorage auth port.
 
@@ -17,3 +17,4 @@ Amazon Cognito User Pools adapter implementing the provider-neutral Ankhorage au
 - [Export graph](./paradox/diagrams/export-graph.mmd)
 - [confirmCognitoPasswordResetAsync sequence](./paradox/diagrams/sequences/confirm-cognito-password-reset-async.mmd)
 - [confirmCognitoSignUpAsync sequence](./paradox/diagrams/sequences/confirm-cognito-sign-up-async.mmd)
+- [createDefaultCognitoAuthAdapter sequence](./paradox/diagrams/sequences/create-default-cognito-auth-adapter.mmd)

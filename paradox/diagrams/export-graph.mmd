@@ -1,4 +1,5 @@
 graph LR
+  module_src_createDefaultCognitoAuthAdapter_ts["src/createDefaultCognitoAuthAdapter.ts"]
   module_src_features_auth_adapters_cognito_cognitoAuthFailure_ts["src/features/auth/adapters/cognito/cognitoAuthFailure.ts"]
   module_src_features_auth_adapters_cognito_confirmCognitoPasswordResetAsync_ts["src/features/auth/adapters/cognito/confirmCognitoPasswordResetAsync.ts"]
   module_src_features_auth_adapters_cognito_confirmCognitoSignUpAsync_ts["src/features/auth/adapters/cognito/confirmCognitoSignUpAsync.ts"]
@@ -11,6 +12,7 @@ graph LR
   module_src_features_auth_adapters_cognito_parseCognitoProtectedCredential_ts["src/features/auth/adapters/cognito/parseCognitoProtectedCredential.ts"]
   module_src_features_auth_adapters_cognito_resolveCognitoProtectedSessionAsync_ts["src/features/auth/adapters/cognito/resolveCognitoProtectedSessionAsync.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_native_ts["src/native.ts"]
   module_src_types_cognito_ts["src/types/cognito.ts"]
   export_CognitoAuthAdapter["CognitoAuthAdapter"]
   module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> export_CognitoAuthAdapter
@@ -18,6 +20,7 @@ graph LR
   module_src_types_cognito_ts --> export_CognitoAuthConfig
   export_CognitoAuthConfig -.-> export_CognitoAuthorizationAttemptStore
   export_CognitoAuthConfig -.-> export_CognitoJwtVerifier
+  export_CognitoAuthConfig -.-> export_CognitoOAuthValues
   export_CognitoAuthConfig -.-> export_CognitoPublicConfig
   export_CognitoAuthConfig -.-> export_CognitoSessionStore
   export_CognitoAuthorizationAttempt["CognitoAuthorizationAttempt"]
@@ -27,6 +30,15 @@ graph LR
   export_CognitoAuthorizationAttemptStore -.-> export_CognitoAuthorizationAttempt
   export_CognitoJwtVerifier["CognitoJwtVerifier"]
   module_src_types_cognito_ts --> export_CognitoJwtVerifier
+  export_CognitoNativeAuthConfig["CognitoNativeAuthConfig"]
+  module_src_types_cognito_ts --> export_CognitoNativeAuthConfig
+  export_CognitoNativeAuthConfig -.-> export_CognitoAuthorizationAttemptStore
+  export_CognitoNativeAuthConfig -.-> export_CognitoJwtVerifier
+  export_CognitoNativeAuthConfig -.-> export_CognitoOAuthValues
+  export_CognitoNativeAuthConfig -.-> export_CognitoPublicConfig
+  export_CognitoNativeAuthConfig -.-> export_CognitoSessionStore
+  export_CognitoOAuthValues["CognitoOAuthValues"]
+  module_src_types_cognito_ts --> export_CognitoOAuthValues
   export_CognitoPasswordResetCompletionInput["CognitoPasswordResetCompletionInput"]
   module_src_types_cognito_ts --> export_CognitoPasswordResetCompletionInput
   export_CognitoPublicConfig["CognitoPublicConfig"]
@@ -45,7 +57,7 @@ graph LR
   module_src_features_auth_adapters_cognito_confirmCognitoSignUpAsync_ts --> export_confirmCognitoSignUpAsync
   export_confirmCognitoSignUpAsync -.-> export_CognitoAuthConfig
   export_confirmCognitoSignUpAsync -.-> export_CognitoSignUpConfirmationInput
-  export_createCognitoAuthAdapter["createCognitoAuthAdapter"]
-  module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> export_createCognitoAuthAdapter
-  export_createCognitoAuthAdapter -.-> export_CognitoAuthAdapter
-  export_createCognitoAuthAdapter -.-> export_CognitoAuthConfig
+  export_createDefaultCognitoAuthAdapter["createDefaultCognitoAuthAdapter"]
+  module_src_createDefaultCognitoAuthAdapter_ts --> export_createDefaultCognitoAuthAdapter
+  export_createDefaultCognitoAuthAdapter -.-> export_CognitoAuthAdapter
+  export_createDefaultCognitoAuthAdapter -.-> export_CognitoAuthConfig

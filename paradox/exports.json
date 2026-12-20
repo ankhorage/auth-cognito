@@ -10,7 +10,7 @@
     "modulePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
     "sourceLocation": {
       "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-      "line": 32,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -32,7 +32,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 53,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -41,6 +41,7 @@
     "relatedSymbols": [
       "CognitoAuthorizationAttemptStore",
       "CognitoJwtVerifier",
+      "CognitoOAuthValues",
       "CognitoPublicConfig",
       "CognitoSessionStore"
     ],
@@ -85,6 +86,13 @@
         "name": "now",
         "kind": "property",
         "type": "(() => number) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "oauthValues",
+        "kind": "property",
+        "type": "CognitoOAuthValues | undefined",
         "required": false,
         "description": null
       },
@@ -253,6 +261,149 @@
     "structuredRows": []
   },
   {
+    "name": "CognitoNativeAuthConfig",
+    "title": null,
+    "description": "Require native hosts to supply signature verification and cryptographic OAuth operations.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/cognito.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cognito.ts",
+      "line": 75,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CognitoAuthorizationAttemptStore",
+      "CognitoJwtVerifier",
+      "CognitoOAuthValues",
+      "CognitoPublicConfig",
+      "CognitoSessionStore"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "authorizationAttempts",
+        "kind": "property",
+        "type": "CognitoAuthorizationAttemptStore",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationAttemptTtlMs",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "client",
+        "kind": "property",
+        "type": "CognitoIdentityProviderClient",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createAttemptId",
+        "kind": "property",
+        "type": "() => string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "http",
+        "kind": "property",
+        "type": "typeof fetch | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "now",
+        "kind": "property",
+        "type": "(() => number) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "oauthValues",
+        "kind": "property",
+        "type": "CognitoOAuthValues",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "protectedClientSession",
+        "kind": "property",
+        "type": "ProtectedClientSessionLifecycleDependencies | { readonly mode: \"deferred\"; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "public",
+        "kind": "property",
+        "type": "CognitoPublicConfig",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sessions",
+        "kind": "property",
+        "type": "CognitoSessionStore",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "verifyJwt",
+        "kind": "property",
+        "type": "CognitoJwtVerifier",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "CognitoOAuthValues",
+    "title": null,
+    "description": "Provide host-owned cryptographic values for OAuth state, nonce, and PKCE bindings.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/cognito.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cognito.ts",
+      "line": 53,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "createPkceChallengeAsync",
+        "kind": "method",
+        "type": "(verifier: string) => Promise<string>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createRandomToken",
+        "kind": "method",
+        "type": "() => string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "CognitoPasswordResetCompletionInput",
     "title": null,
     "description": "Complete a previously requested password reset with the received confirmation code.",
@@ -263,7 +414,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 74,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -430,7 +581,7 @@
     "modulePath": "src/types/cognito.ts",
     "sourceLocation": {
       "filePath": "src/types/cognito.ts",
-      "line": 68,
+      "line": 82,
       "column": 1
     },
     "exportPaths": [
@@ -584,17 +735,17 @@
     "structuredRows": []
   },
   {
-    "name": "createCognitoAuthAdapter",
+    "name": "createDefaultCognitoAuthAdapter",
     "title": null,
-    "description": "Implement the portable AuthPort through a host-owned AWS Cognito User Pool client.",
+    "description": "Compose the standard Node or browser Cognito adapter with its default secure host capabilities.",
     "isReadme": false,
     "see": [],
     "security": [],
     "kind": "function",
-    "modulePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
+    "modulePath": "src/createDefaultCognitoAuthAdapter.ts",
     "sourceLocation": {
-      "filePath": "src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts",
-      "line": 38,
+      "filePath": "src/createDefaultCognitoAuthAdapter.ts",
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -606,7 +757,7 @@
     ],
     "signatures": [
       {
-        "label": "(config: CognitoAuthConfig) => CognitoAuthAdapter",
+        "label": "(config: CognitoAuthConfig) => import(\"./index.js\").CognitoAuthAdapter",
         "parameters": [
           {
             "name": "config",
@@ -615,7 +766,7 @@
             "description": null
           }
         ],
-        "returnType": "CognitoAuthAdapter",
+        "returnType": "import(\"./index.js\").CognitoAuthAdapter",
         "returnDescription": null
       }
     ],

@@ -2,6 +2,12 @@ graph TD
   package__ankhorage_auth_cognito["COGNITO AUTH"]
   entrypoint_src_index_ts["src/index.ts"]
   package__ankhorage_auth_cognito --> entrypoint_src_index_ts
+  module_src_createDefaultCognitoAuthAdapter_ts["src/createDefaultCognitoAuthAdapter.ts"]
+  package__ankhorage_auth_cognito -.-> module_src_createDefaultCognitoAuthAdapter_ts
+  module_src_createDefaultCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts
+  module_src_createDefaultCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoJwtVerifier_ts
+  module_src_createDefaultCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoOAuthValues_ts
+  module_src_createDefaultCognitoAuthAdapter_ts --> module_src_types_cognito_ts
   module_src_features_auth_adapters_cognito_cognitoAuthFailure_ts["src/features/auth/adapters/cognito/cognitoAuthFailure.ts"]
   package__ankhorage_auth_cognito -.-> module_src_features_auth_adapters_cognito_cognitoAuthFailure_ts
   module_src_features_auth_adapters_cognito_confirmCognitoPasswordResetAsync_ts["src/features/auth/adapters/cognito/confirmCognitoPasswordResetAsync.ts"]
@@ -15,7 +21,6 @@ graph TD
   module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts["src/features/auth/adapters/cognito/createCognitoAuthAdapter.ts"]
   package__ankhorage_auth_cognito -.-> module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts
   module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_cognitoAuthFailure_ts
-  module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoJwtVerifier_ts
   module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoOAuthHandlers_ts
   module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoProtectedClientSessionLifecycle_ts
   module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts --> module_src_features_auth_adapters_cognito_createCognitoSessionContext_ts
@@ -25,7 +30,6 @@ graph TD
   module_src_features_auth_adapters_cognito_createCognitoJwtVerifier_ts --> module_src_types_cognito_ts
   module_src_features_auth_adapters_cognito_createCognitoOAuthHandlers_ts["src/features/auth/adapters/cognito/createCognitoOAuthHandlers.ts"]
   package__ankhorage_auth_cognito -.-> module_src_features_auth_adapters_cognito_createCognitoOAuthHandlers_ts
-  module_src_features_auth_adapters_cognito_createCognitoOAuthHandlers_ts --> module_src_features_auth_adapters_cognito_createCognitoOAuthValues_ts
   module_src_features_auth_adapters_cognito_createCognitoOAuthHandlers_ts --> module_src_types_cognito_ts
   module_src_features_auth_adapters_cognito_createCognitoOAuthValues_ts["src/features/auth/adapters/cognito/createCognitoOAuthValues.ts"]
   package__ankhorage_auth_cognito -.-> module_src_features_auth_adapters_cognito_createCognitoOAuthValues_ts
@@ -44,5 +48,9 @@ graph TD
   package__ankhorage_auth_cognito -.-> module_src_features_auth_adapters_cognito_resolveCognitoProtectedSessionAsync_ts
   module_src_features_auth_adapters_cognito_resolveCognitoProtectedSessionAsync_ts --> module_src_types_cognito_ts
   module_src_index_ts["src/index.ts"]
+  module_src_native_ts["src/native.ts"]
+  package__ankhorage_auth_cognito -.-> module_src_native_ts
+  module_src_native_ts --> module_src_features_auth_adapters_cognito_createCognitoAuthAdapter_ts
+  module_src_native_ts --> module_src_types_cognito_ts
   module_src_types_cognito_ts["src/types/cognito.ts"]
   package__ankhorage_auth_cognito -.-> module_src_types_cognito_ts

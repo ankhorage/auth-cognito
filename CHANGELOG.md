@@ -1,5 +1,11 @@
 # @ankhorage/auth-cognito
 
+## 0.3.0
+
+### Minor Changes
+
+- 492d8a8: Add a native Cognito adapter entrypoint that requires host-provided JWT verification and PKCE cryptography.
+
 ## 0.2.0
 
 ### Minor Changes
