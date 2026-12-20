@@ -24,7 +24,6 @@ import {
 
 import type { CognitoAuthConfig, CognitoJwtVerifier } from '../../../../types/cognito.js';
 import { cognitoAuthFailure } from './cognitoAuthFailure.js';
-import { createCognitoJwtVerifier } from './createCognitoJwtVerifier.js';
 import { createCognitoOAuthHandlers } from './createCognitoOAuthHandlers.js';
 import { createCognitoProtectedClientSessionLifecycle } from './createCognitoProtectedClientSessionLifecycle.js';
 import { createCognitoSessionContext } from './createCognitoSessionContext.js';
@@ -34,15 +33,24 @@ export type CognitoAuthAdapter = AuthPort & {
   readonly protectedClientSession?: ProtectedClientSessionLifecyclePort;
 };
 
-/*** Implement the portable AuthPort through a host-owned AWS Cognito User Pool client. */
+/*** Implement the portable AuthPort through host-owned Cognito verification and cryptographic boundaries. */
 export function createCognitoAuthAdapter(config: CognitoAuthConfig): CognitoAuthAdapter {
   if (!config.public.clientId || !config.public.userPoolId || !config.public.region) {
     throw new Error('Cognito User Pool, region, and app client must be configured.');
   }
-  const verifyJwt =
-    config.verifyJwt ?? createCognitoJwtVerifier(config.public.userPoolId, config.public.clientId);
+  if (!config.verifyJwt || !config.oauthValues || !config.createAttemptId) {
+    throw new Error(
+      'Cognito JWT verification, OAuth cryptography, and authorization attempt IDs must be configured.',
+    );
+  }
+  const { verifyJwt, oauthValues } = config;
   const context = createCognitoSessionContext(config);
-  const oauth = createCognitoOAuthHandlers({ ...config, sessions: context }, verifyJwt);
+  const oauth = createCognitoOAuthHandlers(
+    { ...config, sessions: context },
+    verifyJwt,
+    oauthValues,
+    config.createAttemptId,
+  );
   const adapter: AuthPort = {
     signIn: (input) => signInAsync(config, context, verifyJwt, input),
     signUp: (input) => signUpAsync(config, input),
