@@ -40,7 +40,7 @@
   ],
   "constraints": {
     "configuration": [
-      "Requires a Cognito region, User Pool identifier, app-client identifier, hosted domain, and explicit redirect URI allowlist.",
+      "Requires a Cognito region, User Pool identifier, and app-client identifier; Hosted OAuth additionally requires its HTTPS domain and explicit redirect URI allowlist.",
       "Requires host-provided session and authorization-attempt stores and an AWS Cognito client."
     ],
     "security": [

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { createConfig, createSessionStore } from './cognitoTestSupport.test.js';
 import { createCognitoAuthAdapter } from './index.js';
-import type { CognitoAuthConfig } from './types/cognito.js';
+import type { CognitoAuthConfig, CognitoPublicConfig } from './types/cognito.js';
 
 /*** Resolve the exact callback URL and verify PKCE information is present. */
 async function startAuthorization(config: CognitoAuthConfig) {
@@ -41,6 +41,87 @@ test('rejects unregistered callback URLs and unconfigured federation providers',
       redirectUri: 'https://grossmeister.example.test/callback',
     }),
   ).toMatchObject({ ok: false, error: { code: 'provider_disabled' } });
+});
+
+/*** Compose an adapter with observable OAuth boundaries to prove unavailable OAuth has no side effects. */
+function createAdapterWithoutHostedOAuth(
+  publicConfig: CognitoPublicConfig,
+  calls: { attempt: number; consumed: number; random: number; challenge: number; http: number },
+) {
+  return createCognitoAuthAdapter(
+    createConfig({
+      public: publicConfig,
+      authorizationAttempts: {
+        create: () => {
+          calls.attempt += 1;
+          return Promise.resolve();
+        },
+        consume: () => {
+          calls.consumed += 1;
+          return Promise.resolve(null);
+        },
+      },
+      createAttemptId: () => {
+        calls.attempt += 1;
+        return 'attempt-1';
+      },
+      oauthValues: {
+        createRandomToken: () => {
+          calls.random += 1;
+          return 'token';
+        },
+        createPkceChallengeAsync: () => {
+          calls.challenge += 1;
+          return Promise.resolve('challenge');
+        },
+      },
+      http: () => {
+        calls.http += 1;
+        return Promise.resolve(new Response('unexpected'));
+      },
+    }),
+  );
+}
+
+test('fails closed without Hosted OAuth before creating or consuming authorization state', async () => {
+  const calls = { attempt: 0, consumed: 0, random: 0, challenge: 0, http: 0 };
+  const publicConfigurations = [
+    {
+      region: 'eu-central-1',
+      userPoolId: 'eu-central-1_example',
+      clientId: 'public-client',
+    },
+    {
+      region: 'eu-central-1',
+      userPoolId: 'eu-central-1_example',
+      clientId: 'public-client',
+      hostedDomain: 'https://login.example.test',
+    },
+  ];
+  for (const publicConfig of publicConfigurations) {
+    const adapter = createAdapterWithoutHostedOAuth(publicConfig, calls);
+
+    expect(
+      await adapter.startAuthorization({
+        provider: 'google',
+        redirectUri: 'https://grossmeister.example.test/callback',
+      }),
+    ).toMatchObject({ ok: false, error: { code: 'provider_misconfigured', stage: 'start' } });
+    expect(
+      await adapter.completeAuthorization({
+        attemptId: 'attempt-1',
+        response: {
+          type: 'callback',
+          url: 'https://grossmeister.example.test/callback?code=code&state=state',
+        },
+      }),
+    ).toMatchObject({
+      ok: false,
+      status: 'error',
+      error: { code: 'provider_misconfigured', stage: 'exchange' },
+    });
+  }
+  expect(calls).toEqual({ attempt: 0, consumed: 0, random: 0, challenge: 0, http: 0 });
 });
 
 /*** Simulate the Cognito token exchange without bypassing the real PKCE request body. */
