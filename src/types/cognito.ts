@@ -8,8 +8,8 @@ export interface CognitoPublicConfig {
   readonly userPoolId: string;
   readonly clientId: string;
   readonly deviceKey?: string;
-  readonly hostedDomain: string;
-  readonly redirectUris: readonly string[];
+  readonly hostedDomain?: string;
+  readonly redirectUris?: readonly string[];
   readonly oauthProviders?: Readonly<Record<string, string>>;
   readonly scopes?: readonly string[];
 }

@@ -48,9 +48,9 @@ async function startAuthorizationAsync(
   createAttemptId: () => string,
   input: StartOAuthAuthorizationInput,
 ): Promise<AuthOAuthStartResult> {
-  const domain = authorizationDomain(config.public.hostedDomain);
-  if (!domain) return startFailure('provider_misconfigured', input.provider);
-  if (!config.public.redirectUris.includes(input.redirectUri)) {
+  const hostedOAuth = hostedOAuthConfiguration(config);
+  if (!hostedOAuth) return startFailure('provider_misconfigured', input.provider);
+  if (!hostedOAuth.redirectUris.includes(input.redirectUri)) {
     return startFailure('invalid_redirect_uri', input.provider);
   }
   const provider = resolveProvider(config, input.provider);
@@ -64,7 +64,7 @@ async function startAuthorizationAsync(
       config,
       oauthValues,
       input,
-      domain,
+      hostedOAuth.domain,
       provider,
       state,
       nonce,
@@ -129,6 +129,8 @@ async function completeAuthorizationAsync(
   verifyJwt: CognitoJwtVerifier,
   input: CompleteOAuthAuthorizationInput,
 ): Promise<AuthOAuthCompletionResult> {
+  const oauth = hostedOAuthConfiguration(config);
+  if (!oauth) return completeFailure('provider_misconfigured', 'exchange');
   const currentTime = now(config);
   const attempt = await config.authorizationAttempts
     .consume(input.attemptId, currentTime)
@@ -155,9 +157,7 @@ async function completeAuthorizationAsync(
   if (callback.error || !callback.code) {
     return completeFailure('invalid_callback', 'callback', attempt.provider);
   }
-  const domain = authorizationDomain(config.public.hostedDomain);
-  if (!domain) return completeFailure('provider_misconfigured', 'exchange', attempt.provider);
-  return exchangeAuthorizationCodeAsync(config, verifyJwt, attempt, callback.code, domain);
+  return exchangeAuthorizationCodeAsync(config, verifyJwt, attempt, callback.code, oauth.domain);
 }
 
 /*** Redeem the one-time code and retain only validated Cognito sessions. */
@@ -238,17 +238,22 @@ function isTokenResponse(value: unknown): value is {
   return !('refresh_token' in value) || typeof value.refresh_token === 'string';
 }
 
-/*** Restrict Cognito authorization to a configured HTTPS endpoint. */
-function authorizationDomain(value: string): URL | null {
+/*** Resolve Hosted OAuth only when its HTTPS domain and registered callback allowlist are configured. */
+function hostedOAuthConfiguration(config: CognitoAuthConfig): {
+  readonly domain: URL;
+  readonly redirectUris: readonly string[];
+} | null {
+  const { hostedDomain, redirectUris } = config.public;
+  if (!hostedDomain || !redirectUris || redirectUris.length === 0) return null;
   try {
-    const domain = new URL(value);
+    const domain = new URL(hostedDomain);
     return domain.protocol === 'https:' &&
       !domain.username &&
       !domain.password &&
       domain.pathname === '/' &&
       !domain.search &&
       !domain.hash
-      ? domain
+      ? { domain, redirectUris }
       : null;
   } catch {
     return null;
