@@ -49,6 +49,12 @@ export type CognitoJwtVerifier = (
   tokenUse: 'access' | 'id',
 ) => Promise<CognitoVerifiedClaims>;
 
+/*** Provide host-owned cryptographic values for OAuth state, nonce, and PKCE bindings. */
+export interface CognitoOAuthValues {
+  createRandomToken(): string;
+  createPkceChallengeAsync(verifier: string): Promise<string>;
+}
+
 /*** Server/host-owned adapter dependencies; credentials remain within the SDK client. */
 export interface CognitoAuthConfig {
   readonly public: CognitoPublicConfig;
@@ -56,12 +62,20 @@ export interface CognitoAuthConfig {
   readonly sessions: CognitoSessionStore;
   readonly authorizationAttempts: CognitoAuthorizationAttemptStore;
   readonly verifyJwt?: CognitoJwtVerifier;
+  readonly oauthValues?: CognitoOAuthValues;
   readonly http?: typeof fetch;
   readonly now?: () => number;
   readonly createAttemptId?: () => string;
   readonly authorizationAttemptTtlMs?: number;
   readonly protectedClientSession?:
     ProtectedClientSessionLifecycleDependencies | { readonly mode: 'deferred' };
+}
+
+/*** Require native hosts to supply signature verification and cryptographic OAuth operations. */
+export interface CognitoNativeAuthConfig extends CognitoAuthConfig {
+  readonly verifyJwt: CognitoJwtVerifier;
+  readonly oauthValues: CognitoOAuthValues;
+  readonly createAttemptId: () => string;
 }
 
 /*** Confirm registration without claiming Cognito has issued a signed session. */

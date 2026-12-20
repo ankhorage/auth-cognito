@@ -11,8 +11,8 @@ import type {
   CognitoAuthConfig,
   CognitoAuthorizationAttempt,
   CognitoJwtVerifier,
+  CognitoOAuthValues,
 } from '../../../../types/cognito.js';
-import { createCognitoOAuthValues } from './createCognitoOAuthValues.js';
 
 const DEFAULT_AUTHORIZATION_TTL_MS = 10 * 60 * 1000;
 const RESERVED_PARAMETERS = new Set([
@@ -26,15 +26,16 @@ const RESERVED_PARAMETERS = new Set([
   'code_challenge_method',
   'identity_provider',
 ]);
-const oauthValues = createCognitoOAuthValues();
-
 /*** Provide single-use PKCE OAuth operations through Cognito's HTTPS authorization server. */
 export function createCognitoOAuthHandlers(
   config: CognitoAuthConfig,
   verifyJwt: CognitoJwtVerifier,
+  oauthValues: CognitoOAuthValues,
+  createAttemptId: () => string,
 ) {
   return {
-    start: (input: StartOAuthAuthorizationInput) => startAuthorizationAsync(config, input),
+    start: (input: StartOAuthAuthorizationInput) =>
+      startAuthorizationAsync(config, oauthValues, createAttemptId, input),
     complete: (input: CompleteOAuthAuthorizationInput) =>
       completeAuthorizationAsync(config, verifyJwt, input),
   };
@@ -43,6 +44,8 @@ export function createCognitoOAuthHandlers(
 /*** Persist an authorization-code challenge before exposing the outbound redirect. */
 async function startAuthorizationAsync(
   config: CognitoAuthConfig,
+  oauthValues: CognitoOAuthValues,
+  createAttemptId: () => string,
   input: StartOAuthAuthorizationInput,
 ): Promise<AuthOAuthStartResult> {
   const domain = authorizationDomain(config.public.hostedDomain);
@@ -52,13 +55,14 @@ async function startAuthorizationAsync(
   }
   const provider = resolveProvider(config, input.provider);
   if (provider === null) return startFailure('provider_disabled', input.provider);
-  const attemptId = (config.createAttemptId ?? crypto.randomUUID)();
-  const state = oauthValues.randomToken();
-  const nonce = oauthValues.randomToken();
-  const verifier = oauthValues.randomToken();
+  const attemptId = createAttemptId();
+  const state = oauthValues.createRandomToken();
+  const nonce = oauthValues.createRandomToken();
+  const verifier = oauthValues.createRandomToken();
   try {
     const url = await buildAuthorizationUrlAsync(
       config,
+      oauthValues,
       input,
       domain,
       provider,
@@ -92,6 +96,7 @@ async function startAuthorizationAsync(
 /*** Construct a registered Cognito authorize URL with S256 PKCE, state and nonce. */
 async function buildAuthorizationUrlAsync(
   config: CognitoAuthConfig,
+  oauthValues: CognitoOAuthValues,
   input: StartOAuthAuthorizationInput,
   domain: URL,
   provider: string,
@@ -110,7 +115,7 @@ async function buildAuthorizationUrlAsync(
   url.searchParams.set('state', state);
   url.searchParams.set('nonce', nonce);
   url.searchParams.set('code_challenge_method', 'S256');
-  url.searchParams.set('code_challenge', await oauthValues.pkceChallenge(verifier));
+  url.searchParams.set('code_challenge', await oauthValues.createPkceChallengeAsync(verifier));
   if (provider !== '') url.searchParams.set('identity_provider', provider);
   for (const [key, value] of Object.entries(input.queryParams ?? {})) {
     if (!RESERVED_PARAMETERS.has(key)) url.searchParams.set(key, value);
@@ -194,7 +199,7 @@ async function verifiedOAuthSessionAsync(
   attempt: CognitoAuthorizationAttempt,
   raw: unknown,
 ): Promise<AuthSession | null> {
-  if (!oauthValues.isTokenResponse(raw)) return null;
+  if (!isTokenResponse(raw)) return null;
   try {
     const [access, identity] = await Promise.all([
       verifyJwt(raw.access_token, 'access'),
@@ -211,6 +216,26 @@ async function verifiedOAuthSessionAsync(
   } catch {
     return null;
   }
+}
+
+/*** Decode an untrusted token response without accepting incomplete or malformed sessions. */
+function isTokenResponse(value: unknown): value is {
+  readonly access_token: string;
+  readonly id_token: string;
+  readonly refresh_token?: string;
+  readonly expires_in: number;
+} {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  if (!('access_token' in value) || typeof value.access_token !== 'string') return false;
+  if (!('id_token' in value) || typeof value.id_token !== 'string') return false;
+  if (
+    !('expires_in' in value) ||
+    typeof value.expires_in !== 'number' ||
+    !Number.isFinite(value.expires_in) ||
+    value.expires_in <= 0
+  )
+    return false;
+  return !('refresh_token' in value) || typeof value.refresh_token === 'string';
 }
 
 /*** Restrict Cognito authorization to a configured HTTPS endpoint. */
